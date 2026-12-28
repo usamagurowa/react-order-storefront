@@ -1,10 +1,10 @@
 import React from "react";
 
 function formatMoney(n) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(Number(n) || 0);
+  return `₦${(Number(n) || 0).toLocaleString("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 }
 
 export default function ProductCard({ product, cartQty, onAdd }) {

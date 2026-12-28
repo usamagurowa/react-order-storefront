@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 
 function formatMoney(n) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(Number(n) || 0);
+  return `₦${(Number(n) || 0).toLocaleString("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 }
 
 const REGIONS = ["West Africa", "North America", "Europe", "Asia-Pacific"];
@@ -119,7 +119,7 @@ export default function CartPanel({
           <span className="mono">{formatMoney(subtotal)}</span>
         </div>
         <div>
-          <span>Shipping {subtotal > 0 && subtotal < 150 ? "(Free over $150)" : ""}</span>
+          <span>Shipping {subtotal > 0 && subtotal < 150 ? "(Free over ₦150)" : ""}</span>
           <span className="mono">{shipping === 0 ? "Free" : formatMoney(shipping)}</span>
         </div>
         <div>
